@@ -13,7 +13,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body { background: var(--paper); color: var(--ink); padding-bottom: 95px; }
 
-    /* شريط علوي */
     nav {
       background: var(--ink); color: #fff; padding: 12px 18px;
       display: flex; justify-content: space-between; align-items: center;
@@ -26,10 +25,7 @@
       padding: 6px 14px; border-radius: 8px; font-weight: 900; font-size: 0.88rem;
     }
 
-    /* الواجهة الرئيسية */
-    .hero {
-      max-width: 1050px; margin: 18px auto; padding: 0 15px;
-    }
+    .hero { max-width: 1050px; margin: 18px auto; padding: 0 15px; }
     .hero-card {
       background: var(--yellow); border: 3px solid var(--ink); border-radius: 18px;
       box-shadow: 6px 6px 0px var(--ink); padding: 24px 20px;
@@ -43,13 +39,12 @@
     .hero h1 { font-family: 'Changa', sans-serif; font-size: 2.1rem; line-height: 1.2; margin-bottom: 10px; }
     .hero p { font-size: 0.96rem; font-weight: 700; color: #27272a; margin-bottom: 16px; line-height: 1.6; }
     .hero-img {
-      width: 100%; height: 210px; object-fit: cover; border-radius: 14px;
-      border: 3px solid var(--ink); background: #222;
+      width: 100%; height: 215px; object-fit: cover; border-radius: 14px;
+      border: 3px solid var(--ink); background: #27272a; display: block;
     }
-    .stats { display: flex; gap: 15px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 900; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 900; }
     .stats div { background: var(--white); border: 2px solid var(--ink); padding: 6px 12px; border-radius: 8px; }
 
-    /* أزرار الفلترة */
     .cats {
       display: flex; gap: 10px; overflow-x: auto; padding: 15px;
       max-width: 1050px; margin: 5px auto;
@@ -61,7 +56,6 @@
     }
     .cat-btn.active { background: var(--red); color: #fff; transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
 
-    /* كروت المنيو */
     .container { max-width: 1050px; margin: 10px auto; padding: 0 15px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
     .card {
@@ -69,8 +63,8 @@
       box-shadow: 5px 5px 0px var(--ink); overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .img-wrap { position: relative; }
-    .card-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 3px solid var(--ink); display: block; background: #eee; }
+    .img-wrap { position: relative; background: #27272a; height: 185px; border-bottom: 3px solid var(--ink); }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tag {
       position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff;
       border: 2px solid var(--ink); padding: 2px 10px; border-radius: 6px;
@@ -89,7 +83,6 @@
     .btn-q.minus { background: #e4e4e7; }
     .q-val { font-weight: 900; font-size: 1rem; min-width: 18px; text-align: center; }
 
-    /* الشريط السفلي والنافذة */
     .cart-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink); color: #fff;
       padding: 13px 18px; display: flex; justify-content: space-between; align-items: center;
@@ -148,13 +141,13 @@
           <div>مفتوح لـ 3 الفجر</div>
         </div>
       </div>
-      <img src="https://pexels.com" alt="عبدو برجر" class="hero-img">
+      <img src="https://wikimedia.org" alt="عبدو برجر" class="hero-img">
     </div>
   </section>
 
   <div class="cats">
     <button class="cat-btn active" onclick="filterMenu('all', this)">المنيو كامل</button>
-    <button class="cat-btn" onclick="filterMenu('beef', this)">سماش بيف</button>
+    <button class="cat-btn" onclick="filterMenu('beef', this)">سماش وبيف</button>
     <button class="cat-btn" onclick="filterMenu('chicken', this)">تشيكن كرانشي</button>
     <button class="cat-btn" onclick="filterMenu('sides', this)">فرايز ومشروبات</button>
   </div>
@@ -181,14 +174,14 @@
 
   <script>
     const menuItems = [
-      { id: 1, name: "دبل عبدو سماش", cat: "beef", price: 135, tag: "الأكثر طلباً", img: "https://pexels.com", desc: "قطعتين سماش بيف، دبل شيدر أمريكي، بصل مكرمل، خيار مخلل وصوص عبدو السري." },
-      { id: 2, name: "ترافل مشروم بيف", cat: "beef", price: 145, tag: "", img: "https://pexels.com", desc: "قطعة لحم 200جم مع مشروم فريش متشوح، جبنة موتزاريلا وصوص ترافل كريمي." },
-      { id: 3, name: "أولد سكول كلاسيك", cat: "beef", price: 105, tag: "", img: "https://pexels.com", desc: "بيف برجر كلاسيك، خس، طماطم، بصل فريش وصوص مستردة ومايونيز." },
-      { id: 4, name: "سوبر كرانشي تشيكن", cat: "chicken", price: 110, tag: "جديد", img: "https://pexels.com", desc: "صدر فراخ مقرمش بخلطة التوابل الخاصة، شريحة تركي مدخن، شيدر وصوص رانش." },
-      { id: 5, name: "هالبينو فاير زنجر", cat: "chicken", price: 115, tag: "حار", img: "https://pexels.com", desc: "فراخ سبايسي مقرمشة، قطع فلفل هالبينو، شيدر سايح وصوص ديناميت." },
-      { id: 6, name: "تشيكن باربكيو مدخن", cat: "chicken", price: 110, tag: "", img: "https://pexels.com", desc: "صدر دجاج مشوي على الجريل، صوص باربكيو مدخن وحلقات بصل مقرمشة." },
-      { id: 7, name: "تشيزي هالبينو فرايز", cat: "sides", price: 50, tag: "", img: "https://pexels.com", desc: "بطاطس محمرة مقرمشة غرقانة صوص شيدر سخن وهالبينو." },
-      { id: 8, name: "كانز مثلج", cat: "sides", price: 25, tag: "", img: "https://pexels.com", desc: "بيبسي / سفن أب / ميرندا بارد." }
+      { id: 1, name: "دبل عبدو سماش", cat: "beef", price: 135, tag: "الأكثر طلباً", img: "https://wikimedia.org", desc: "قطعتين سماش بيف، دبل شيدر أمريكي، بصل مكرمل، خيار مخلل وصوص عبدو السري." },
+      { id: 2, name: "ترافل مشروم بيف", cat: "beef", price: 145, tag: "", img: "https://wikimedia.org", desc: "قطعة لحم 200جم مع مشروم فريش متشوح، جبنة موتزاريلا وصوص ترافل كريمي." },
+      { id: 3, name: "أولد سكول كلاسيك", cat: "beef", price: 105, tag: "", img: "https://wikimedia.org", desc: "بيف برجر كلاسيك، خس، طماطم، بصل فريش وصوص مستردة ومايونيز." },
+      { id: 4, name: "سوبر كرانشي تشيكن", cat: "chicken", price: 110, tag: "جديد", img: "https://wikimedia.org", desc: "صدر فراخ مقرمش بخلطة التوابل الخاصة، شريحة تركي مدخن، شيدر وصوص رانش." },
+      { id: 5, name: "هالبينو فاير زنجر", cat: "chicken", price: 115, tag: "حار", img: "https://wikimedia.org", desc: "فراخ سبايسي مقرمشة، قطع فلفل هالبينو، شيدر سايح وصوص ديناميت." },
+      { id: 6, name: "تشيكن باربكيو مدخن", cat: "chicken", price: 110, tag: "", img: "https://wikimedia.org", desc: "صدر دجاج مشوي على الجريل، صوص باربكيو مدخن وحلقات بصل مقرمشة." },
+      { id: 7, name: "تشيزي هالبينو فرايز", cat: "sides", price: 50, tag: "", img: "https://wikimedia.org", desc: "بطاطس محمرة مقرمشة غرقانة صوص شيدر سخن وهالبينو." },
+      { id: 8, name: "كانز مثلج", cat: "sides", price: 25, tag: "", img: "https://wikimedia.org", desc: "بيبسي / سفن أب / ميرندا بارد." }
     ];
 
     let cart = {};
@@ -201,7 +194,7 @@
         return `
           <div class="card">
             <div class="img-wrap">
-              <img src="${item.img}" alt="${item.name}" class="card-img">
+              <img src="${item.img}" alt="${item.name}" class="card-img" onerror="this.src='https://wikimedia.org'">
               ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
             </div>
             <div class="card-body">
