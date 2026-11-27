@@ -121,7 +121,7 @@
     const items = cart.map(c => `- ${c.name} (${c.price} ج.م)`).join("\n");
     const total = cart.reduce((s, x) => s + x.price, 0);
     const msg = encodeURIComponent(`مرحباً عبدو برجر، أريد طلب:\n${items}\n\nالإجمالي: ${total} ج.م`);
-    window.open(`https://wa.me{msg}`, "_blank");
+        window.open("https://wa.me" + msg, "_blank") 
   }
 
   renderMenu();
