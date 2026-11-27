@@ -3,128 +3,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عبدو برجر | Abdo Burger</title>
+  <title>عبدو برجر | أصل السماش في مصر</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { margin: 0; background: #fffaf5; color: #2b2118; padding-bottom: 85px; }
-    header {
-      background: linear-gradient(135deg, #9a3412, #ea580c); color: #fff;
-      padding: 25px 15px; text-align: center; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    :root {
+      --paper: #fdf6ec; --white: #ffffff; --ink: #18181b;
+      --red: #d92626; --yellow: #facc15; --orange: #ea580c; --muted: #52525b;
     }
-    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
-    header p { margin: 0 0 12px; font-size: 0.92rem; opacity: 0.95; }
-    .call-btn {
-      display: inline-block; background: #fff; color: #9a3412; text-decoration: none;
-      padding: 7px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--paper); color: var(--ink); padding-bottom: 95px; }
+
+    /* شريط علوي */
+    nav {
+      background: var(--ink); color: #fff; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 80;
     }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 15px; justify-content: center; }
+    .logo { font-family: 'Changa', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--yellow); }
+    .logo span { color: #fff; }
+    .hotline {
+      background: var(--red); color: #fff; text-decoration: none;
+      padding: 6px 14px; border-radius: 8px; font-weight: 900; font-size: 0.88rem;
+    }
+
+    /* الواجهة الرئيسية */
+    .hero {
+      max-width: 1050px; margin: 18px auto; padding: 0 15px;
+    }
+    .hero-card {
+      background: var(--yellow); border: 3px solid var(--ink); border-radius: 18px;
+      box-shadow: 6px 6px 0px var(--ink); padding: 24px 20px;
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 720px) { .hero-card { grid-template-columns: 1.2fr 0.8fr; padding: 32px; } }
+    .pill {
+      display: inline-block; background: var(--ink); color: var(--yellow);
+      padding: 4px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h1 { font-family: 'Changa', sans-serif; font-size: 2.1rem; line-height: 1.2; margin-bottom: 10px; }
+    .hero p { font-size: 0.96rem; font-weight: 700; color: #27272a; margin-bottom: 16px; line-height: 1.6; }
+    .hero-img {
+      width: 100%; height: 210px; object-fit: cover; border-radius: 14px;
+      border: 3px solid var(--ink); background: #222;
+    }
+    .stats { display: flex; gap: 15px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 900; }
+    .stats div { background: var(--white); border: 2px solid var(--ink); padding: 6px 12px; border-radius: 8px; }
+
+    /* أزرار الفلترة */
+    .cats {
+      display: flex; gap: 10px; overflow-x: auto; padding: 15px;
+      max-width: 1050px; margin: 5px auto;
+    }
     .cat-btn {
-      background: #fff; border: 1px solid #fed7aa; color: #9a3412; padding: 8px 16px;
-      border-radius: 20px; cursor: pointer; font-weight: bold; white-space: nowrap;
+      background: var(--white); color: var(--ink); border: 2.5px solid var(--ink);
+      padding: 8px 18px; border-radius: 10px; font-weight: 900; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap; box-shadow: 3px 3px 0px var(--ink);
     }
-    .cat-btn.active { background: #ea580c; color: #fff; border-color: #ea580c; }
-    .container { max-width: 850px; margin: 0 auto; padding: 0 15px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .cat-btn.active { background: var(--red); color: #fff; transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+
+    /* كروت المنيو */
+    .container { max-width: 1050px; margin: 10px auto; padding: 0 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
     .card {
-      background: #fff; border-radius: 14px; padding: 16px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06); border: 1px solid #ffedd5;
+      background: var(--white); border: 3px solid var(--ink); border-radius: 16px;
+      box-shadow: 5px 5px 0px var(--ink); overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .emoji { font-size: 2.5rem; margin-bottom: 8px; }
-    .title { font-size: 1.15rem; font-weight: bold; margin: 0 0 5px; }
-    .desc { font-size: 0.85rem; color: #78716c; margin: 0 0 12px; }
-    .bottom { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-weight: bold; color: #ea580c; font-size: 1.05rem; }
-    .add-btn {
-      background: #ea580c; color: #fff; border: none; padding: 7px 14px;
-      border-radius: 8px; cursor: pointer; font-weight: bold;
+    .img-wrap { position: relative; }
+    .card-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 3px solid var(--ink); display: block; background: #eee; }
+    .tag {
+      position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff;
+      border: 2px solid var(--ink); padding: 2px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 900;
     }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-title { font-size: 1.15rem; font-weight: 900; margin-bottom: 5px; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 1.2rem; font-weight: 900; color: var(--red); }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .btn-q {
+      background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+      width: 32px; height: 32px; border-radius: 8px; font-weight: 900; font-size: 1.1rem; cursor: pointer;
+    }
+    .btn-q.minus { background: #e4e4e7; }
+    .q-val { font-weight: 900; font-size: 1rem; min-width: 18px; text-align: center; }
+
+    /* الشريط السفلي والنافذة */
     .cart-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #2b2118; color: #fff;
-      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink); color: #fff;
+      padding: 13px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-top: 3px solid var(--yellow); z-index: 90;
     }
-    .order-btn {
-      background: #22c55e; color: #fff; border: none; padding: 10px 18px;
-      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem;
+    .cart-bar strong { color: var(--yellow); font-size: 1.15rem; }
+    .btn-order {
+      background: var(--yellow); color: var(--ink); border: none; padding: 10px 20px;
+      border-radius: 10px; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+    }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      z-index: 200; align-items: center; justify-content: center; padding: 15px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0px var(--yellow);
+      border-radius: 16px; width: 100%; max-width: 430px; padding: 20px;
+    }
+    .modal-box h3 { font-family: 'Changa', sans-serif; font-size: 1.3rem; margin-bottom: 10px; }
+    .summary {
+      background: var(--white); border: 2px solid var(--ink); padding: 10px;
+      border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; max-height: 140px; overflow-y: auto; line-height: 1.7;
+    }
+    .modal-box input {
+      width: 100%; padding: 10px; margin-bottom: 9px; border-radius: 8px;
+      border: 2px solid var(--ink); background: var(--white); font-size: 0.92rem; font-weight: 700;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 5px; }
+    .btn-wa {
+      flex: 2; background: #22c55e; color: #fff; border: 2px solid var(--ink);
+      padding: 11px; border-radius: 10px; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-back {
+      flex: 1; background: #e4e4e7; color: var(--ink); border: 2px solid var(--ink);
+      padding: 11px; border-radius: 10px; font-weight: 900; cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🍔 عبدو برجر | Abdo Burger</h1>
-  <p>ملوك السماش برجر • لحم بلدي 100% • توصيل سريع لباب البيت</p>
-  <a class="call-btn" href="tel:01128177742">📞 اطلب الآن: 01128177742</a>
-</header>
+  <nav>
+    <div class="logo">عبدو <span>برجر</span></div>
+    <a href="tel:01128177742" class="hotline">اطلب: 01128177742</a>
+  </nav>
 
-<div class="cats">
-  <button class="cat-btn active" onclick="filterMenu('all', this)">الكل</button>
-  <button class="cat-btn" onclick="filterMenu('beef', this)">🍔 بيف برجر</button>
-  <button class="cat-btn" onclick="filterMenu('chicken', this)">🍗 تشيكن</button>
-  <button class="cat-btn" onclick="filterMenu('sides', this)">🍟 إضافات ومشروبات</button>
-</div>
-
-<div class="container">
-  <div class="grid" id="menuGrid"></div>
-</div>
-
-<div class="cart-bar">
-  <div>🛒 الطلبات: <strong id="count">0</strong> | الإجمالي: <strong id="total">0</strong> ج.م</div>
-  <button class="order-btn" onclick="sendOrder()">اطلب واتساب 💬</button>
-</div>
-
-<script>
-  const menu = [
-    { name: "عبدو سماش برجر", cat: "beef", price: 115, emoji: "🍔", desc: "دبل سماش بيف، جبنة شيدر سايحة، بصل مكرمل وصوص عبدو الخاص" },
-    { name: "بيف برجر كلاسيك", cat: "beef", price: 95, emoji: "🥩", desc: "قطعة لحم بقري 150جم مشوية على اللهب مع خس وطماطم" },
-    { name: "تشيكن كرانشي", cat: "chicken", price: 90, emoji: "🍗", desc: "صدور دجاج مقرمشة مع جبنة شيدر ومايونيز" },
-    { name: "زنجر سوبريم", cat: "chicken", price: 105, emoji: "🥪", desc: "دجاج سبايسي مقرمش مع هالبينو وصوص رانش" },
-    { name: "بطاطس بالجبنة والهالبينو", cat: "sides", price: 45, emoji: "🍟", desc: "بطاطس مقرمشة غرقانة صوص شيدر" },
-    { name: "بيبسي كانز مثلج", cat: "sides", price: 20, emoji: "🥤", desc: "مشروب غازي بارد" }
-  ];
-
-  let cart = [];
-
-  function renderMenu(cat = "all") {
-    const list = cat === "all" ? menu : menu.filter(m => m.cat === cat);
-    document.getElementById("menuGrid").innerHTML = list.map(item => `
-      <div class="card">
-        <div>
-          <div class="emoji">${item.emoji}</div>
-          <h3 class="title">${item.name}</h3>
-          <p class="desc">${item.desc}</p>
-        </div>
-        <div class="bottom">
-          <span class="price">${item.price} ج.م</span>
-          <button class="add-btn" onclick="addToCart('${item.name}', ${item.price})">+ أضف</button>
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="pill">سماش برجر بلدي 100%</span>
+        <h1>الطعم اللي بيحكي عن نفسه.. من أول قطمة!</h1>
+        <p>بنفرم اللحمة البلدي يوم بيوم، وبنكبسها على الجريل السخن عشان تاخد قرمشة الأطراف مع طراوة الجبنة الشيدر السايحة.</p>
+        <div class="stats">
+          <div>توصيل في 35 دقيقة</div>
+          <div>تقييم 4.9 ★</div>
+          <div>مفتوح لـ 3 الفجر</div>
         </div>
       </div>
-    `).join("");
-  }
+      <img src="https://pexels.com" alt="عبدو برجر" class="hero-img">
+    </div>
+  </section>
 
-  function filterMenu(cat, btn) {
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderMenu(cat);
-  }
+  <div class="cats">
+    <button class="cat-btn active" onclick="filterMenu('all', this)">المنيو كامل</button>
+    <button class="cat-btn" onclick="filterMenu('beef', this)">سماش بيف</button>
+    <button class="cat-btn" onclick="filterMenu('chicken', this)">تشيكن كرانشي</button>
+    <button class="cat-btn" onclick="filterMenu('sides', this)">فرايز ومشروبات</button>
+  </div>
 
-  function addToCart(name, price) {
-    cart.push({ name, price });
-    document.getElementById("count").innerText = cart.length;
-    document.getElementById("total").innerText = cart.reduce((s, x) => s + x.price, 0);
-  }
+  <div class="container"><div class="grid" id="menuGrid"></div></div>
 
-  function sendOrder() {
-    if (!cart.length) return alert("اختر وجبة من منيو عبدو برجر أولاً!");
-    const items = cart.map(c => `- ${c.name} (${c.price} ج.م)`).join("\n");
-    const total = cart.reduce((s, x) => s + x.price, 0);
-    const msg = encodeURIComponent(`مرحباً عبدو برجر، أريد طلب:\n${items}\n\nالإجمالي: ${total} ج.م`);
-        window.open("https://wa.me" + msg, "_blank") 
-  }
+  <div class="cart-bar">
+    <div>الطلبات: <strong id="totalItems">0</strong> | الحساب: <strong id="totalPrice">0</strong> ج.م</div>
+    <button class="btn-order" onclick="openCheckout()">راجع الطلب ←</button>
+  </div>
+    <div class="modal" id="checkoutModal">
+    <div class="modal-box">
+      <h3>تفاصيل الأوردر</h3>
+      <div class="summary" id="summaryList"></div>
+      <input type="text" id="custName" placeholder="الاسم">
+      <input type="text" id="custAddress" placeholder="العنوان بالتفصيل (المنطقة / الشارع / الدور)">
+      <input type="text" id="custNotes" placeholder="أي إضافة أو ملاحظة؟ (اختياري)">
+      <div class="modal-actions">
+        <button class="btn-back" onclick="closeCheckout()">تعديل</button>
+        <button class="btn-wa" onclick="sendWhatsApp()">ابعت الأوردر واتساب</button>
+      </div>
+    </div>
+  </div>
 
-  renderMenu();
-</script>
+  <script>
+    const menuItems = [
+      { id: 1, name: "دبل عبدو سماش", cat: "beef", price: 135, tag: "الأكثر طلباً", img: "https://pexels.com", desc: "قطعتين سماش بيف، دبل شيدر أمريكي، بصل مكرمل، خيار مخلل وصوص عبدو السري." },
+      { id: 2, name: "ترافل مشروم بيف", cat: "beef", price: 145, tag: "", img: "https://pexels.com", desc: "قطعة لحم 200جم مع مشروم فريش متشوح، جبنة موتزاريلا وصوص ترافل كريمي." },
+      { id: 3, name: "أولد سكول كلاسيك", cat: "beef", price: 105, tag: "", img: "https://pexels.com", desc: "بيف برجر كلاسيك، خس، طماطم، بصل فريش وصوص مستردة ومايونيز." },
+      { id: 4, name: "سوبر كرانشي تشيكن", cat: "chicken", price: 110, tag: "جديد", img: "https://pexels.com", desc: "صدر فراخ مقرمش بخلطة التوابل الخاصة، شريحة تركي مدخن، شيدر وصوص رانش." },
+      { id: 5, name: "هالبينو فاير زنجر", cat: "chicken", price: 115, tag: "حار", img: "https://pexels.com", desc: "فراخ سبايسي مقرمشة، قطع فلفل هالبينو، شيدر سايح وصوص ديناميت." },
+      { id: 6, name: "تشيكن باربكيو مدخن", cat: "chicken", price: 110, tag: "", img: "https://pexels.com", desc: "صدر دجاج مشوي على الجريل، صوص باربكيو مدخن وحلقات بصل مقرمشة." },
+      { id: 7, name: "تشيزي هالبينو فرايز", cat: "sides", price: 50, tag: "", img: "https://pexels.com", desc: "بطاطس محمرة مقرمشة غرقانة صوص شيدر سخن وهالبينو." },
+      { id: 8, name: "كانز مثلج", cat: "sides", price: 25, tag: "", img: "https://pexels.com", desc: "بيبسي / سفن أب / ميرندا بارد." }
+    ];
+
+    let cart = {};
+    let currentCat = "all";
+
+    function renderMenu() {
+      const filtered = currentCat === "all" ? menuItems : menuItems.filter(i => i.cat === currentCat);
+      document.getElementById("menuGrid").innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="card">
+            <div class="img-wrap">
+              <img src="${item.img}" alt="${item.name}" class="card-img">
+              ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="card-title">${item.name}</div>
+                <p class="card-desc">${item.desc}</p>
+              </div>
+              <div class="card-foot">
+                <span class="price">${item.price} ج.م</span>
+                <div class="qty-box">
+                  ${qty > 0 ? `<button class="btn-q minus" onclick="updateQty(${item.id}, -1)">-</button><span class="q-val">${qty}</span>` : ""}
+                  <button class="btn-q" onclick="updateQty(${item.id}, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterMenu(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function updateQty(id, change) {
+      cart[id] = (cart[id] || 0) + change;
+      if (cart[id] <= 0) delete cart[id];
+      renderMenu();
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let count = 0, total = 0;
+      for (let id in cart) {
+        const item = menuItems.find(m => m.id == id);
+        count += cart[id];
+        total += item.price * cart[id];
+      }
+      document.getElementById("totalItems").innerText = count;
+      document.getElementById("totalPrice").innerText = total;
+    }
+
+    function openCheckout() {
+      if (Object.keys(cart).length === 0) {
+        alert("اختار وجبة واحدة على الأقل الأول!");
+        return;
+      }
+      let html = "";
+      let total = 0;
+      for (let id in cart) {
+        const item = menuItems.find(m => m.id == id);
+        const sub = item.price * cart[id];
+        total += sub;
+        html += `• ${item.name} (×${cart[id]}) = <strong>${sub} ج.م</strong><br>`;
+      }
+      html += `<hr style="margin:6px 0;"><strong>الإجمالي: ${total} ج.م</strong>`;
+      document.getElementById("summaryList").innerHTML = html;
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById("custName").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      if (!name || !address) {
+        alert("اكتب اسمك وعنوانك عشان نوصلك الأوردر.");
+        return;
+      }
+      let msg = "أوردر جديد - عبدو برجر\n\n";
+      let total = 0;
+      for (let id in cart) {
+        const item = menuItems.find(m => m.id == id);
+        const sub = item.price * cart[id];
+        total += sub;
+        msg += "- " + item.name + " (العدد: " + cart[id] + ") = " + sub + " ج.م\n";
+      }
+      msg += "\nالإجمالي: " + total + " ج.م\n";
+      msg += "الاسم: " + name + "\n";
+      msg += "العنوان: " + address;
+      if (notes) msg += "\nملاحظات: " + notes;
+
+      window.location.href = "https://whatsapp.com" + encodeURIComponent(msg);
+    }
+
+    renderMenu();
+  </script>
 </body>
 </html>
