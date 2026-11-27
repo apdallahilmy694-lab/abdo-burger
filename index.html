@@ -64,7 +64,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .img-wrap {
-      position: relative; background: #18181b;
+      position: relative; background: #fff;
       height: 195px; border-bottom: 3px solid var(--ink);
     }
     .tag {
@@ -149,7 +149,7 @@
 
   <div class="cats">
     <button class="cat-btn active" onclick="filterMenu('all', this)">المنيو كامل</button>
-    <button class="cat-btn" onclick="filterMenu('beef', this)">سماش وبيف</button>
+    <button class="cat-btn" onclick="filterMenu('beef', this)">سماش بيف</button>
     <button class="cat-btn" onclick="filterMenu('chicken', this)">تشيكن كرانشي</button>
     <button class="cat-btn" onclick="filterMenu('sides', this)">فرايز ومشروبات</button>
   </div>
@@ -176,15 +176,14 @@
 
   <script>
     const menuItems = [
-      { id: 1, name: "دبل بيكون سماش برجر", cat: "beef", price: 150, tag: "الأكثر طلباً", img: "images (1).jpeg", desc: "قطعتين سماش برجر مشوي، شرائح بيكون مقرمشة، جبنة شيدر سايحة، بصل مكرمل وصوص باربكيو في عيش بريوش محمص." },
-      { id: 2, name: "دبل تشيز آند بيكون برجر", cat: "beef", price: 145, tag: "مميز", img: "images (2).jpeg", desc: "دبل بيف برجر، شرائح جبنة شيدر صفراء سايحة، بيكون كريسبي، خيار مخلل وصوص مستردة." },
-      { id: 3, name: "كرانشي تشيكن ديناميت", cat: "chicken", price: 115, tag: "جديد", img: "images (3).jpeg", desc: "صدر دجاج مقلي مقرمش، شريحة جبنة، خس كابوتشا طازة وصوص ديناميت كريمي في عيش بالسمسم." },
-      { id: 4, name: "كلاسيك كريسبي تشيكن", cat: "chicken", price: 105, tag: "", img: "images (4).jpeg", desc: "قطعة دجاج كريسبي ذهبية، شريحة طماطم فريش، خس ومايونيز كريمي في عيش بالسمسم." },
-      { id: 5, name: "هالبينو تشيز فرايز بوكس", cat: "sides", price: 55, tag: "حار", img: "images (5).jpeg", desc: "بطاطس مقرمشة متغطية بصوص الجبنة الشيدر الساخن وحلقات فلفل الهالبينو المتبلة." },
-      { id: 6, name: "فريش هالبينو تشيز فرايز", cat: "sides", price: 50, tag: "", img: "images (6).jpeg", desc: "بطاطس محمرة ذهبية غرقانة جبنة شيدر صفراء سايحة وشرائح هالبينو أخضر طازة." },
-      { id: 7, name: "تشيزي هالبينو فرايز بليت", cat: "sides", price: 60, tag: "", img: "images (7).jpeg", desc: "طبق بطاطس كبير متغرق صوص شيدر كريمي وقطع هالبينو مفرومة." },
-      { id: 8, name: "بيبسي زيرو بلاك", cat: "sides", price: 25, tag: "", img: "images (8).jpeg", desc: "كانز بيبسي بلاك مثلج بدون سكر (زيرو كالوري)." },
-      { id: 9, name: "بيبسي كانز", cat: "sides", price: 25, tag: "", img: "images (9).jpeg", desc: "كانز بيبسي بارد ومنعش." }
+      { id: 1, name: "دبل بيكون سماش برجر", cat: "beef", price: 150, tag: "الأكثر طلباً", img: "images (1).jpeg", fit: "cover", desc: "قطعتين سماش برجر مشوي، شرائح بيكون مقرمشة، جبنة شيدر سايحة، بصل مكرمل وصوص باربكيو في عيش بريوش محمص." },
+      { id: 2, name: "كرانشي تشيكن ديناميت", cat: "chicken", price: 115, tag: "مميز", img: "images (8).jpeg", fit: "cover", desc: "صدر دجاج مقلي مقرمش، شريحة جبنة، خس كابوتشا طازة وصوص ديناميت كريمي في عيش بالسمسم." },
+      { id: 3, name: "كلاسيك كريسبي تشيكن", cat: "chicken", price: 105, tag: "", img: "images (2).jpeg", fit: "cover", desc: "قطعة دجاج كريسبي ذهبية، شريحة طماطم فريش، خس ومايونيز كريمي في عيش بالسمسم." },
+      { id: 4, name: "هالبينو تشيز فرايز بوكس", cat: "sides", price: 55, tag: "حار", img: "images (5).jpeg", fit: "cover", desc: "بطاطس مقرمشة متغطية بصوص الجبنة الشيدر الساخن وحلقات فلفل الهالبينو المتبلة." },
+      { id: 5, name: "فريش هالبينو تشيز فرايز", cat: "sides", price: 50, tag: "", img: "images (4).jpeg", fit: "cover", desc: "بطاطس محمرة ذهبية غرقانة جبنة شيدر صفراء سايحة وشرائح هالبينو أخضر طازة." },
+      { id: 6, name: "تشيزي هالبينو فرايز بليت", cat: "sides", price: 60, tag: "", img: "images (3).jpeg", fit: "cover", desc: "طبق بطاطس كبير متغرق صوص شيدر كريمي وقطع هالبينو مفرومة." },
+      { id: 7, name: "بيبسي كانز", cat: "sides", price: 25, tag: "", img: "images (6).jpeg", fit: "contain", desc: "كانز بيبسي بارد ومنعش." },
+      { id: 8, name: "بيبسي زيرو بلاك", cat: "sides", price: 25, tag: "", img: "images (7).jpeg", fit: "contain", desc: "كانز بيبسي بلاك مثلج بدون سكر (زيرو كالوري)." }
     ];
 
     let cart = {};
@@ -197,7 +196,7 @@
         return `
           <div class="card">
             <div class="img-wrap">
-              <img src="${item.img}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <img src="${item.img}" alt="${item.name}" style="width:100%; height:100%; object-fit:${item.fit}; display:block;">
               ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
             </div>
             <div class="card-body">
