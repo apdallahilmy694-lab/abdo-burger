@@ -39,8 +39,8 @@
     .hero h1 { font-family: 'Changa', sans-serif; font-size: 2.1rem; line-height: 1.2; margin-bottom: 10px; }
     .hero p { font-size: 0.96rem; font-weight: 700; color: #27272a; margin-bottom: 16px; line-height: 1.6; }
     .hero-img {
-      width: 100%; height: 215px; object-fit: cover; border-radius: 14px;
-      border: 3px solid var(--ink); background: #27272a; display: block;
+      width: 100%; height: 215px; object-fit: contain; border-radius: 14px;
+      border: 3px solid var(--ink); background: #18181b; display: block; padding: 10px;
     }
     .stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 900; }
     .stats div { background: var(--white); border: 2px solid var(--ink); padding: 6px 12px; border-radius: 8px; }
@@ -63,7 +63,10 @@
       box-shadow: 5px 5px 0px var(--ink); overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .img-wrap { position: relative; background: #27272a; height: 185px; border-bottom: 3px solid var(--ink); }
+    .img-wrap {
+      position: relative; background: radial-gradient(circle, #27272a, #18181b);
+      height: 185px; border-bottom: 3px solid var(--ink); padding: 10px;
+    }
     .tag {
       position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff;
       border: 2px solid var(--ink); padding: 2px 10px; border-radius: 6px;
@@ -140,7 +143,7 @@
           <div>مفتوح لـ 3 الفجر</div>
         </div>
       </div>
-      <img src="https://unsplash.com" alt="عبدو برجر" class="hero-img">
+      <img src="https://githubusercontent.com" alt="عبدو برجر" class="hero-img">
     </div>
   </section>
 
@@ -173,14 +176,14 @@
 
   <script>
     const menuItems = [
-      { id: 1, name: "دبل عبدو سماش", cat: "beef", price: 135, tag: "الأكثر طلباً", img: "https://unsplash.com", desc: "قطعتين سماش بيف، دبل شيدر أمريكي، بصل مكرمل، خيار مخلل وصوص عبدو السري." },
-      { id: 2, name: "ترافل مشروم بيف", cat: "beef", price: 145, tag: "", img: "https://unsplash.com", desc: "قطعة لحم 200جم مع مشروم فريش متشوح، جبنة موتزاريلا وصوص ترافل كريمي." },
-      { id: 3, name: "أولد سكول كلاسيك", cat: "beef", price: 105, tag: "", img: "https://unsplash.com", desc: "بيف برجر كلاسيك، خس، طماطم، بصل فريش وصوص مستردة ومايونيز." },
-      { id: 4, name: "سوبر كرانشي تشيكن", cat: "chicken", price: 110, tag: "جديد", img: "https://unsplash.com", desc: "صدر فراخ مقرمش بخلطة التوابل الخاصة، شريحة تركي مدخن، شيدر وصوص رانش." },
-      { id: 5, name: "هالبينو فاير زنجر", cat: "chicken", price: 115, tag: "حار", img: "https://unsplash.com", desc: "فراخ سبايسي مقرمشة، قطع فلفل هالبينو، شيدر سايح وصوص ديناميت." },
-      { id: 6, name: "تشيكن باربكيو مدخن", cat: "chicken", price: 110, tag: "", img: "https://unsplash.com", desc: "صدر دجاج مشوي على الجريل، صوص باربكيو مدخن وحلقات بصل مقرمشة." },
-      { id: 7, name: "تشيزي هالبينو فرايز", cat: "sides", price: 50, tag: "", img: "https://unsplash.com", desc: "بطاطس محمرة مقرمشة غرقانة صوص شيدر سخن وهالبينو." },
-      { id: 8, name: "كانز مثلج", cat: "sides", price: 25, tag: "", img: "https://unsplash.com", desc: "بيبسي / سفن أب / ميرندا بارد." }
+      { id: 1, name: "دبل عبدو سماش", cat: "beef", price: 135, tag: "الأكثر طلباً", img: "https://githubusercontent.com", desc: "قطعتين سماش بيف، دبل شيدر أمريكي، بصل مكرمل، خيار مخلل وصوص عبدو السري." },
+      { id: 2, name: "ترافل مشروم بيف", cat: "beef", price: 145, tag: "", img: "https://githubusercontent.com", desc: "قطعة لحم 200جم مع مشروم فريش متشوح، جبنة موتزاريلا وصوص ترافل كريمي." },
+      { id: 3, name: "أولد سكول كلاسيك", cat: "beef", price: 105, tag: "", img: "https://githubusercontent.com", desc: "بيف برجر كلاسيك، خس، طماطم، بصل فريش وصوص مستردة ومايونيز." },
+      { id: 4, name: "سوبر كرانشي تشيكن", cat: "chicken", price: 110, tag: "جديد", img: "https://githubusercontent.com", desc: "صدر فراخ مقرمش بخلطة التوابل الخاصة، شريحة تركي مدخن، شيدر وصوص رانش." },
+      { id: 5, name: "هالبينو فاير زنجر", cat: "chicken", price: 115, tag: "حار", img: "https://githubusercontent.com", desc: "فراخ سبايسي مقرمشة، قطع فلفل هالبينو، شيدر سايح وصوص ديناميت." },
+      { id: 6, name: "تشيكن باربكيو مدخن", cat: "chicken", price: 110, tag: "", img: "https://githubusercontent.com", desc: "صدر دجاج مشوي على الجريل، صوص باربكيو مدخن وحلقات بصل مقرمشة." },
+      { id: 7, name: "تشيزي هالبينو فرايز", cat: "sides", price: 50, tag: "", img: "https://githubusercontent.com", desc: "بطاطس محمرة مقرمشة غرقانة صوص شيدر سخن وهالبينو." },
+      { id: 8, name: "كانز مثلج", cat: "sides", price: 25, tag: "", img: "https://githubusercontent.com", desc: "بيبسي / سفن أب / ميرندا بارد." }
     ];
 
     let cart = {};
@@ -193,7 +196,7 @@
         return `
           <div class="card">
             <div class="img-wrap">
-              <img src="${item.img}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <img src="${item.img}" alt="${item.name}" style="width:100%; height:100%; object-fit:contain; display:block;">
               ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
             </div>
             <div class="card-body">
